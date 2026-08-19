@@ -66,20 +66,34 @@ export default function Analytics() {
         <div>
           <h1 className="text-2xl">Analytics</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
-            <Radio size={13} className={connected ? "text-emerald-500" : "text-gray-400"} />
+            <Radio
+              size={13}
+              className={connected ? "text-emerald-500" : "text-gray-400"}
+            />
             {connected ? "Live" : "Connecting…"}
           </p>
         </div>
         <div className="flex gap-2">
-          <a href={surveyService.getExportUrl(id, "csv")} className="btn-ghost btn-sm">
-            <Download size={13} /> CSV
-          </a>
-          <a href={surveyService.getExportUrl(id, "excel")} className="btn-ghost btn-sm">
-            <FileSpreadsheet size={13} /> Excel
-          </a>
-          <a href={surveyService.getExportUrl(id, "pdf")} className="btn-ghost btn-sm">
-            <FileText size={13} /> PDF
-          </a>
+          <div className="flex gap-2">
+            <button
+              onClick={() => surveyService.downloadExport(id, "csv")}
+              className="btn-ghost btn-sm"
+            >
+              <Download size={13} /> CSV
+            </button>
+            <button
+              onClick={() => surveyService.downloadExport(id, "excel")}
+              className="btn-ghost btn-sm"
+            >
+              <FileSpreadsheet size={13} /> Excel
+            </button>
+            <button
+              onClick={() => surveyService.downloadExport(id, "pdf")}
+              className="btn-ghost btn-sm"
+            >
+              <FileText size={13} /> PDF
+            </button>
+          </div>
         </div>
       </div>
 
@@ -88,7 +102,8 @@ export default function Analytics() {
           onClick={load}
           className="mb-6 flex w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-medium text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-950/70"
         >
-          {liveCount} new response{liveCount !== 1 ? "s" : ""} — click to refresh
+          {liveCount} new response{liveCount !== 1 ? "s" : ""} — click to
+          refresh
         </button>
       )}
 
@@ -136,7 +151,9 @@ export default function Analytics() {
               )}
               {q.average !== null && q.average !== undefined && (
                 <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
-                  Average: <span className="font-mono font-semibold">{q.average}</span> / 5
+                  Average:{" "}
+                  <span className="font-mono font-semibold">{q.average}</span> /
+                  5
                 </p>
               )}
             </div>

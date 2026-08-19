@@ -12,6 +12,7 @@ import CreateSurvey from "./pages/CreateSurvey";
 import SurveyView from "./pages/SurveyView";
 import Analytics from "./pages/Analytics";
 import InviteSurvey from "./pages/InviteSurvey";
+import SurveyDetail from "./pages/SurveyDetail";
 
 export default function App() {
   return (
@@ -42,6 +43,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <CreateSurvey />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/surveys/:id"
+                element={
+                  <ProtectedRoute>
+                    <SurveyDetail />
                   </ProtectedRoute>
                 }
               />
